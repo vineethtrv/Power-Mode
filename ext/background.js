@@ -25,7 +25,7 @@ chrome.runtime.onInstalled.addListener(async () => {
  * open before the extension was installed or reloaded.
  */
 async function injectIntoOpenTabs() {
-  const tabs = await chrome.tabs.query({ url: ['http://*/*', 'https://*/*'] });
+  const tabs = await chrome.tabs.query({ windowType: 'normal' });
   for (const tab of tabs) {
     if (!tab.id) continue;
     try {
@@ -34,7 +34,7 @@ async function injectIntoOpenTabs() {
         files: CONTENT_JS,
       });
     } catch {
-      // Ignore restricted tabs (e.g. Chrome Web Store, discarded tabs)
+      // Ignore restricted tabs (e.g. chrome://, Chrome Web Store, discarded tabs)
     }
   }
 }
