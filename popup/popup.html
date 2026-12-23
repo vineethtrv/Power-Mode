@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="./css/popup.css" />
+    <title>Power Mode</title>
+</head>
+
+<body>
+    <header class="topbar">
+        <div class="brand">
+            <img src="../images/icon-128.png" alt="Power Mode" class="brand-logo" />
+            <div class="brand-text">
+                <h1>Power Mode</h1>
+                <span id="pm-status-badge" class="status-badge">Active</span>
+            </div>
+        </div>
+        <label class="switch" title="Enable Power Mode globally">
+            <input type="checkbox" id="pm-enabled" aria-label="Enable Power Mode globally" />
+            <span class="slider"></span>
+        </label>
+    </header>
+
+    <main id="pm-main" class="container">
+        <section class="card">
+            <div class="card-header">
+                <span class="section-title">Typing Animation</span>
+                <div class="card-actions">
+                    <span id="pm-active-preset-label" class="meta-pill">Particles</span>
+                    <button id="reset-typing-btn" class="reset-btn" type="button" title="Reset typing animation">Reset</button>
+                </div>
+            </div>
+
+            <div id="pm-preset-grid" class="preset-grid" role="radiogroup" aria-label="Typing animation preset"></div>
+
+            <div class="preview-box">
+                <input
+                    id="pm-preview-input"
+                    type="text"
+                    placeholder="Type here to preview effect..."
+                    autocomplete="off"
+                    spellcheck="false"
+                />
+            </div>
+        </section>
+
+        <section class="card">
+            <div class="card-header">
+                <span class="section-title">Click Animation</span>
+                <div class="card-actions">
+                    <span id="pm-active-click-label" class="meta-pill">Ripple</span>
+                    <button id="reset-click-btn" class="reset-btn" type="button" title="Reset click animation">Reset</button>
+                </div>
+            </div>
+
+            <div id="pm-click-grid" class="preset-grid" role="radiogroup" aria-label="Click animation preset"></div>
+        </section>
+
+        <section class="card">
+            <div class="card-header">
+                <span class="section-title">Custom Cursor</span>
+                <div class="cursor-actions">
+                    <span id="selected-cursor-badge" class="cursor-badge">
+                        <img id="selected-cursor-preview" class="cursor-preview hidden" alt="" />
+                        <span id="selected-cursor-label">Default</span>
+                    </span>
+                    <button id="reset-cursor-btn" class="reset-btn" type="button" title="Reset to default cursor">Reset</button>
+                </div>
+            </div>
+
+            <div id="cursor-grid" class="cursor-grid" role="listbox" aria-label="Custom cursors"></div>
+        </section>
+    </main>
+
+    <script src="../content/particles.js"></script>
+    <script src="./js/popup.js" type="module"></script>
+</body>
+
+</html>

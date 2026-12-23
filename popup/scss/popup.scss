@@ -1,0 +1,142 @@
+// out: ../css/popup.css, compress: true, sourceMap: false, autoprefixer: last 5 versions, groupmedia: true
+
+*, *::after , *::before{
+    box-sizing: border-box;
+}
+:root {
+    font-size: 16px;
+}
+html , body {
+    margin: 0;
+    padding: 0;
+    color: #fff;
+    background: #212529;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+img {
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+}
+
+
+// Branding header
+header{
+    display: flex;
+    padding: 0.25rem  0.5rem;
+    align-items: center;
+    background: #000;
+    img {
+        width: 2rem;
+    }
+    h1{
+        margin: 0;
+        font-weight: 500;
+        font-size: 1rem;
+        margin:0;
+        text-shadow:
+        0 0 0.25rem rgba(255, 200, 200, 1),
+        0 0 0.5rem rgba(255, 150, 100, 1),
+        0 0 1rem rgba(255, 100, 100, 1),
+        0 0 1.5rem rgba(255, 50, 50, 1),
+        0 0 2rem rgba(255, 0, 0, 1);
+        animation: colorSpin 10s linear infinite;
+    }
+}
+
+
+ @keyframes colorSpin {
+     to {
+         filter: hue-rotate(360deg)
+     }
+ }
+
+// Layout 
+
+.container {
+    width: 26rem;
+    padding: 0.5rem;
+    height: 30rem;
+    overflow-y: auto;
+}
+
+
+// components
+
+.dropdown{
+    position: relative;
+    margin-bottom: 1rem;
+    --arrow: translateY(-50%) rotate(45deg);
+    --menu-height: 0;
+    --menu-opacity:0;
+    &.open {
+        --menu-opacity: 1;
+        --menu-height: 15rem;
+        --arrow: translateY(-50%) rotate(-135deg);
+    }    
+    &_btn{
+        display: flex;
+        align-items: center;
+        width: 100%;
+        padding: 0.5rem;
+        padding-right: 2rem;
+        color: #fff;
+        background: #6c757d;
+        border: 1px solid #6c757d;
+        border-radius: 0.375rem;
+        position: relative;
+        transition: 0.3s ease-in;
+        cursor: pointer;
+        &::after{
+            content: '';
+            position: absolute;
+            right: 0.5rem;
+            top: 50%;
+            transform: var(--arrow);
+            width: 0.5rem;
+            height: 0.5rem;
+            border-right: 2px solid #FFF;
+            border-bottom: 2px solid #FFF;
+            transition: 0.3s ease-in;
+        }
+        &:hover , &:active{
+            background: #5c636a;
+            border-color: #5c636a;
+        }
+    }
+    &_menu{
+        position: absolute;
+        z-index: 10;
+        left: 0;
+        top: 100%;
+        width: 100%;
+        background: #212529;
+        border: 1px solid #434549;
+        box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.15);
+        border-radius: 0.375rem;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 2px;
+        overflow: auto;
+        transition: 0.3s ease-in;
+        height: var(--menu-height);
+        opacity:  var(--menu-opacity);
+        &_btn {
+            aspect-ratio: 2/1;
+            width: calc((100% /4) - 2px);
+            border: 1px solid #1b1e21;
+            background: #1b1e21;
+            color: #fff;
+            &:hover{
+                border: 1px solid #2b3035;
+                background: #2b3035;
+                cursor: var(--cursor), pointer;
+            }
+            img {
+                width: 1rem;
+            }
+        }
+    }
+}
+
