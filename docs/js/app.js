@@ -5,10 +5,34 @@ const CURSOR_SVGS = {
   violet: 'url("data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' width=\'28\' height=\'28\' viewBox=\'0 0 28 28\'><path d=\'M4 3l8 20 3.2-7.4L23 13 4 3z\' fill=\'%23a855f7\' stroke=\'%23ffffff\' stroke-width=\'1.5\' stroke-linejoin=\'round\'/></svg>") 4 3, auto',
 };
 
+const LABELS = {
+  preset: {
+    particles: 'Particles',
+    fireworks: 'Fireworks',
+    flames: 'Flames',
+    magic: 'Magic',
+    rift: 'Rift',
+  },
+  click: {
+    ripple: 'Ripple',
+    spark: 'Spark',
+    confetti: 'Confetti',
+    magic: 'Magic',
+    pulse: 'Pulse',
+  },
+  cursor: {
+    default: 'Default',
+    neon: 'Cyan Neon',
+    flame: 'Amber Flame',
+    violet: 'Violet Magic',
+  },
+};
+
 const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 let effectsEnabled = !prefersReducedMotion.matches;
 let activePreset = 'particles';
 let activeClickPreset = 'ripple';
+let activeCursor = 'default';
 
 const engine = globalThis.__PowerMode?.ParticleEngine
   ? new globalThis.__PowerMode.ParticleEngine(140)
@@ -20,25 +44,34 @@ if (engine) {
 }
 
 const toggleEffectsBtn = document.getElementById('toggle-effects-btn');
+const summaryPill = document.getElementById('playground-active-summary');
 const playgroundSurface = document.getElementById('playground-surface');
 const playgroundInput = document.getElementById('playground-input');
 const typingGroup = document.getElementById('typing-presets');
 const clickGroup = document.getElementById('click-presets');
 const cursorGroup = document.getElementById('cursor-presets');
+const sampleTypeBtn = document.getElementById('sample-type-btn');
+const clearTypeBtn = document.getElementById('clear-type-btn');
 
-function syncToggleButton() {
-  if (!toggleEffectsBtn) return;
-  toggleEffectsBtn.textContent = effectsEnabled ? 'Pause Effects' : 'Resume Effects';
+function syncPlaygroundUI() {
+  if (toggleEffectsBtn) {
+    toggleEffectsBtn.textContent = effectsEnabled ? 'Pause Effects' : 'Resume Effects';
+  }
+  if (summaryPill) {
+    summaryPill.textContent = effectsEnabled
+      ? `${LABELS.preset[activePreset]} · ${LABELS.click[activeClickPreset]} · ${LABELS.cursor[activeCursor]}`
+      : 'Effects Paused';
+  }
 }
 
-syncToggleButton();
+syncPlaygroundUI();
 
 toggleEffectsBtn?.addEventListener('click', () => {
   effectsEnabled = !effectsEnabled;
   if (!effectsEnabled) {
     engine?.destroy();
   }
-  syncToggleButton();
+  syncPlaygroundUI();
 });
 
 function setActiveRadio(container, targetBtn) {
@@ -54,6 +87,7 @@ typingGroup?.addEventListener('click', (event) => {
   if (!btn) return;
   activePreset = btn.dataset.preset;
   setActiveRadio(typingGroup, btn);
+  syncPlaygroundUI();
   if (effectsEnabled && engine) {
     const rect = btn.getBoundingClientRect();
     engine.spawn(rect.left + rect.width * 0.5, rect.top + rect.height * 0.5, activePreset, '#f1f5f9');
@@ -65,6 +99,7 @@ clickGroup?.addEventListener('click', (event) => {
   if (!btn) return;
   activeClickPreset = btn.dataset.clickPreset;
   setActiveRadio(clickGroup, btn);
+  syncPlaygroundUI();
   if (effectsEnabled && engine) {
     const rect = btn.getBoundingClientRect();
     engine.spawnClick(rect.left + rect.width * 0.5, rect.top + rect.height * 0.5, activeClickPreset);
@@ -74,16 +109,18 @@ clickGroup?.addEventListener('click', (event) => {
 cursorGroup?.addEventListener('click', (event) => {
   const btn = event.target.closest('[data-cursor]');
   if (!btn || !playgroundSurface) return;
+  activeCursor = btn.dataset.cursor;
   setActiveRadio(cursorGroup, btn);
-  const cursorVal = CURSOR_SVGS[btn.dataset.cursor] || '';
+  syncPlaygroundUI();
+  const cursorVal = CURSOR_SVGS[activeCursor] || '';
   playgroundSurface.style.cursor = cursorVal;
   if (playgroundInput) {
     playgroundInput.style.cursor = cursorVal || 'text';
   }
 });
 
-playgroundInput?.addEventListener('input', () => {
-  if (!effectsEnabled || !engine) return;
+function spawnAtCaret() {
+  if (!effectsEnabled || !engine || !playgroundInput) return;
   const getCaretCoordinates = globalThis.__PowerMode?.getCaretCoordinates;
   const rect = playgroundInput.getBoundingClientRect();
   if (getCaretCoordinates) {
@@ -95,12 +132,91 @@ playgroundInput?.addEventListener('input', () => {
   } else {
     engine.spawn(rect.left + rect.width * 0.5, rect.top + rect.height * 0.5, activePreset, '#38bdf8');
   }
-});
+}
+
+playgroundInput?.addEventListener('input', spawnAtCaret);
 
 playgroundSurface?.addEventListener('pointerdown', (event) => {
   if (!effectsEnabled || !engine) return;
+  const demoBtn = event.target.closest('[data-demo-click]');
+  if (demoBtn) {
+    engine.spawnClick(event.clientX, event.clientY, demoBtn.dataset.demoClick);
+    return;
+  }
   if (event.target.closest('button')) return;
   engine.spawnClick(event.clientX, event.clientY, activeClickPreset);
+});
+
+sampleTypeBtn?.addEventListener('click', () => {
+  if (!playgroundInput) return;
+  const snippet = 'const powerMode = {\n  typingEffect: "Flames",\n  clickEffect: "Ripple",\n  energy: "Maximum Overdrive!"\n};';
+  playgroundInput.value = snippet;
+  playgroundInput.focus();
+  playgroundInput.setSelectionRange(snippet.length, snippet.length);
+  spawnAtCaret();
+});
+
+clearTypeBtn?.addEventListener('click', () => {
+  if (!playgroundInput) return;
+  playgroundInput.value = '';
+  playgroundInput.focus();
+});
+
+/* Showcase Tabs (Accessible Keyboard + Click) */
+const tablist = document.querySelector('.tablist[role="tablist"]');
+const tabs = tablist ? [...tablist.querySelectorAll('[role="tab"]')] : [];
+const panels = [...document.querySelectorAll('.tab-panel[role="tabpanel"]')];
+
+function selectTab(nextTab, moveFocus = false) {
+  tabs.forEach((tab, index) => {
+    const isSelected = tab === nextTab;
+    tab.setAttribute('aria-selected', String(isSelected));
+    tab.tabIndex = isSelected ? 0 : -1;
+    if (panels[index]) {
+      panels[index].hidden = !isSelected;
+    }
+  });
+  nextTab.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+  if (moveFocus) nextTab.focus();
+}
+
+tablist?.addEventListener('click', (event) => {
+  const tab = event.target.closest('[role="tab"]');
+  if (tab) selectTab(tab);
+});
+
+tablist?.addEventListener('keydown', (event) => {
+  const currentIndex = tabs.indexOf(document.activeElement);
+  if (currentIndex === -1) return;
+  let nextIndex = null;
+  if (event.key === 'ArrowRight') nextIndex = (currentIndex + 1) % tabs.length;
+  else if (event.key === 'ArrowLeft') nextIndex = (currentIndex - 1 + tabs.length) % tabs.length;
+  else if (event.key === 'Home') nextIndex = 0;
+  else if (event.key === 'End') nextIndex = tabs.length - 1;
+
+  if (nextIndex !== null) {
+    event.preventDefault();
+    selectTab(tabs[nextIndex], true);
+  }
+});
+
+/* Lightbox Dialog */
+const lightboxDialog = document.getElementById('lightbox-dialog');
+const lightboxImg = document.getElementById('lightbox-img');
+const lightboxCaption = document.getElementById('lightbox-caption');
+const lightboxClose = document.getElementById('lightbox-close');
+
+document.addEventListener('click', (event) => {
+  const zoomBtn = event.target.closest('.zoom-btn');
+  if (!zoomBtn || !lightboxDialog || !lightboxImg || !lightboxCaption) return;
+  lightboxImg.src = zoomBtn.dataset.zoomSrc || '';
+  lightboxImg.alt = zoomBtn.dataset.zoomAlt || '';
+  lightboxCaption.textContent = zoomBtn.dataset.zoomAlt || '';
+  lightboxDialog.showModal();
+});
+
+lightboxClose?.addEventListener('click', () => {
+  lightboxDialog?.close();
 });
 
 /* Copy button with Invoker Commands + progressive enhancement fallback */

@@ -22,6 +22,7 @@
       <nav aria-label="Primary" class="primary-nav">
         <ul>
           <li><a href="#playground">Playground</a></li>
+          <li><a href="#showcase">Showcase</a></li>
           <li><a href="#features">Features</a></li>
           <li><a href="#install">Install</a></li>
           <li><a href="#how-to-use">How to Use</a></li>
@@ -54,35 +55,16 @@
           </ul>
         </div>
 
-        <div class="hero-visual" aria-hidden="true">
-          <div class="extension-mockup">
-            <div class="mockup-topbar">
-              <div class="mockup-brand">
-                <img src="./assets/icon-128.png" alt="" width="28" height="28" />
-                <span>Power Mode</span>
-              </div>
-              <span class="mockup-badge">Active</span>
-            </div>
-            <div class="mockup-body">
-              <div class="mockup-row">
-                <span class="mockup-label">Typing</span>
-                <span class="mockup-chips">
-                  <span class="chip active">✨ Particles</span>
-                  <span class="chip">🎆 Fireworks</span>
-                  <span class="chip">🔥 Flames</span>
-                </span>
-              </div>
-              <div class="mockup-row">
-                <span class="mockup-label">Click</span>
-                <span class="mockup-chips">
-                  <span class="chip active">💧 Ripple</span>
-                  <span class="chip">⚡ Spark</span>
-                  <span class="chip">🎉 Confetti</span>
-                </span>
-              </div>
-              <div class="mockup-input">Type anywhere on the web...</div>
-            </div>
-          </div>
+        <div class="hero-visual">
+          <figure class="hero-poster-frame">
+            <img
+              src="./assets/store/feature-poster-1280x800.png"
+              alt="Power Mode browser extension poster showing a glowing flame cursor and a code editor bursting with typing fireworks and click ripples"
+              width="1280"
+              height="800"
+              fetchpriority="high"
+            />
+          </figure>
         </div>
       </div>
     </section>
@@ -92,11 +74,14 @@
         <div class="section-header">
           <div>
             <h2>Live Interactive Playground</h2>
-            <p>Test Power Mode's real particle engine right here. Type in the editor or click inside the playground.</p>
+            <p>Test Power Mode's real particle engine right here. Type in the editor or click the interactive targets below.</p>
           </div>
-          <button type="button" id="toggle-effects-btn" class="btn btn-secondary btn-sm">
-            Pause Effects
-          </button>
+          <div class="playground-header-actions">
+            <span id="playground-active-summary" class="status-pill" aria-live="polite">Particles · Ripple · Default</span>
+            <button type="button" id="toggle-effects-btn" class="btn btn-secondary btn-sm">
+              Pause Effects
+            </button>
+          </div>
         </div>
 
         <div class="playground-card" id="playground-surface">
@@ -143,6 +128,107 @@
               spellcheck="false"
               placeholder="Start typing here to burst particles from your caret — or click anywhere in this box to trigger click effects!"
             ></textarea>
+          </div>
+
+          <div class="playground-footer">
+            <div class="click-targets" aria-label="Interactive click effect test buttons">
+              <span class="control-label">Click to test:</span>
+              <button type="button" class="demo-target-btn" data-demo-click="ripple">💧 Ripple</button>
+              <button type="button" class="demo-target-btn" data-demo-click="spark">⚡ Spark</button>
+              <button type="button" class="demo-target-btn" data-demo-click="confetti">🎉 Confetti</button>
+            </div>
+            <div class="editor-actions">
+              <button type="button" id="sample-type-btn" class="btn btn-secondary btn-sm">Insert Sample Code</button>
+              <button type="button" id="clear-type-btn" class="btn btn-secondary btn-sm">Clear</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="showcase" class="section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2>Visual Feature Showcase</h2>
+            <p>Explore how Power Mode transforms typing, clicking, cursors, and everyday browsing.</p>
+          </div>
+        </div>
+
+        <div class="showcase-tabs">
+          <div class="tablist" role="tablist" aria-label="Power Mode feature screenshots">
+            <button type="button" class="tab-btn" role="tab" id="tab-typing" aria-selected="true" tabindex="0">Typing Effects</button>
+            <button type="button" class="tab-btn" role="tab" id="tab-anywhere" aria-selected="false" tabindex="-1">Any Website</button>
+            <button type="button" class="tab-btn" role="tab" id="tab-click" aria-selected="false" tabindex="-1">Click Animations</button>
+            <button type="button" class="tab-btn" role="tab" id="tab-cursors" aria-selected="false" tabindex="-1">Custom Cursors</button>
+            <button type="button" class="tab-btn" role="tab" id="tab-popup" aria-selected="false" tabindex="-1">Popup Controls</button>
+          </div>
+
+          <div class="tab-panels">
+            <div class="tab-panel" role="tabpanel" aria-labelledby="tab-typing" id="panel-typing">
+              <figure class="showcase-figure">
+                <img src="./assets/store/screenshot-1-typing-effects.png" alt="Power Mode 5 explosive typing effects: Particles, Fireworks, Flames, Magic, and Rift" width="1280" height="800" loading="lazy" />
+                <figcaption class="showcase-caption">
+                  <div>
+                    <h3>5 Explosive Typing Effects</h3>
+                    <p>Turn every keystroke into Particles, Fireworks, Flames, Magic, or Rift right from your caret.</p>
+                  </div>
+                  <button type="button" class="btn btn-secondary btn-sm zoom-btn" data-zoom-src="./assets/store/screenshot-1-typing-effects.png" data-zoom-alt="Power Mode 5 explosive typing effects">View Full Size</button>
+                </figcaption>
+              </figure>
+            </div>
+
+            <div class="tab-panel" role="tabpanel" aria-labelledby="tab-anywhere" id="panel-anywhere" hidden>
+              <figure class="showcase-figure">
+                <img src="./assets/store/screenshot-2-any-website.png" alt="Power Mode working across search bars, chat apps, docs, and web IDEs" width="1280" height="800" loading="lazy" />
+                <figcaption class="showcase-caption">
+                  <div>
+                    <h3>Works on Every Website You Love</h3>
+                    <p>Search bars, docs, code editors, and chat apps — instant visual energy across all URLs.</p>
+                  </div>
+                  <button type="button" class="btn btn-secondary btn-sm zoom-btn" data-zoom-src="./assets/store/screenshot-2-any-website.png" data-zoom-alt="Power Mode working across search bars, chat apps, docs, and web IDEs">View Full Size</button>
+                </figcaption>
+              </figure>
+            </div>
+
+            <div class="tab-panel" role="tabpanel" aria-labelledby="tab-click" id="panel-click" hidden>
+              <figure class="showcase-figure">
+                <img src="./assets/store/screenshot-3-click-effects.png" alt="Power Mode 5 satisfying click animations: Ripple, Spark, Confetti, Magic, and Pulse" width="1280" height="800" loading="lazy" />
+                <figcaption class="showcase-caption">
+                  <div>
+                    <h3>5 Satisfying Click Animations</h3>
+                    <p>Add Ripple, Spark, Confetti, Magic, or Pulse to every mouse click on any page.</p>
+                  </div>
+                  <button type="button" class="btn btn-secondary btn-sm zoom-btn" data-zoom-src="./assets/store/screenshot-3-click-effects.png" data-zoom-alt="Power Mode 5 satisfying click animations">View Full Size</button>
+                </figcaption>
+              </figure>
+            </div>
+
+            <div class="tab-panel" role="tabpanel" aria-labelledby="tab-cursors" id="panel-cursors" hidden>
+              <figure class="showcase-figure">
+                <img src="./assets/store/screenshot-4-custom-cursors.png" alt="Power Mode built-in gallery of 25+ custom arrow and pointer cursor pairs with one-click reset" width="1280" height="800" loading="lazy" />
+                <figcaption class="showcase-caption">
+                  <div>
+                    <h3>25+ Custom Cursors &amp; One-Click Reset</h3>
+                    <p>Personalize your arrow and hand pointer pair across every webpage, and reset anytime.</p>
+                  </div>
+                  <button type="button" class="btn btn-secondary btn-sm zoom-btn" data-zoom-src="./assets/store/screenshot-4-custom-cursors.png" data-zoom-alt="Power Mode 25+ custom cursors gallery">View Full Size</button>
+                </figcaption>
+              </figure>
+            </div>
+
+            <div class="tab-panel" role="tabpanel" aria-labelledby="tab-popup" id="panel-popup" hidden>
+              <figure class="showcase-figure">
+                <img src="./assets/store/screenshot-5-popup-controls.png" alt="Power Mode extension popup with built-in live preview box, global toggle, and preset selectors" width="1280" height="800" loading="lazy" />
+                <figcaption class="showcase-caption">
+                  <div>
+                    <h3>Instant Control &amp; Live Preview</h3>
+                    <p>Test effects inside the popup's built-in preview box, toggle globally, and sync across Chrome.</p>
+                  </div>
+                  <button type="button" class="btn btn-secondary btn-sm zoom-btn" data-zoom-src="./assets/store/screenshot-5-popup-controls.png" data-zoom-alt="Power Mode extension popup controls">View Full Size</button>
+                </figcaption>
+              </figure>
+            </div>
           </div>
         </div>
       </div>
@@ -201,7 +287,7 @@
           <li class="step-card">
             <span class="step-number">1</span>
             <h3>Visit Chrome Web Store</h3>
-            <p>Open the official <a href="https://chromewebstore.google.com/detail/power-mode-custom-cursor/mpclneealihoflbcfhodhfekkijgipfe?authuser=0&hl=en-GB" target="_blank" rel="noopener noreferrer" style="color: var(--accent); text-decoration: underline;">Power Mode listing</a> on the Chrome Web Store.</p>
+            <p>Open the official <a href="https://chromewebstore.google.com/detail/power-mode-custom-cursor/mpclneealihoflbcfhodhfekkijgipfe?authuser=0&hl=en-GB" target="_blank" rel="noopener noreferrer" class="text-link">Power Mode listing</a> on the Chrome Web Store.</p>
           </li>
 
           <li class="step-card">
@@ -217,9 +303,9 @@
           </li>
         </ol>
 
-        <details style="margin-block-start: 1.5rem; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 1rem 1.25rem;">
-          <summary style="cursor: pointer; font-weight: 600;">Developer Install (Load Unpacked from Source)</summary>
-          <ol class="steps-grid" style="margin-block-start: 1rem;">
+        <details class="dev-install-details">
+          <summary>Developer Install (Load Unpacked from Source)</summary>
+          <ol class="steps-grid dev-steps-grid">
             <li class="step-card">
               <span class="step-number">1</span>
               <h3>Clone Repository</h3>
@@ -295,6 +381,16 @@
     </section>
   </main>
 
+  <dialog id="lightbox-dialog" class="lightbox-dialog" closedby="any" aria-labelledby="lightbox-caption">
+    <div class="lightbox-inner">
+      <div class="lightbox-bar">
+        <p id="lightbox-caption" class="lightbox-title"></p>
+        <button type="button" id="lightbox-close" class="btn btn-secondary btn-sm">Close</button>
+      </div>
+      <img id="lightbox-img" src="" alt="" />
+    </div>
+  </dialog>
+
   <footer class="site-footer">
     <div class="container footer-inner">
       <div class="footer-brand">
@@ -304,6 +400,7 @@
       <nav aria-label="Footer">
         <ul class="footer-links">
           <li><a href="#playground">Playground</a></li>
+          <li><a href="#showcase">Showcase</a></li>
           <li><a href="#features">Features</a></li>
           <li><a href="#install">Install</a></li>
           <li><a href="#how-to-use">How to Use</a></li>
