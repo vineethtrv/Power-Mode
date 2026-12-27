@@ -483,6 +483,10 @@
     border-block-end: 3px solid var(--accent);
   }
 
+  .tab-panel[hidden] {
+    display: none;
+  }
+
   .showcase-figure {
     background: var(--surface);
     border: 1px solid var(--border-strong);
