@@ -38,9 +38,17 @@ A lightweight **Manifest V3** browser extension that turns every keystroke and c
 
 ---
 
-## Installation (Load Unpacked)
+## Installation
 
-Works on Google Chrome, Microsoft Edge, Brave, Arc, and other Chromium-based browsers:
+### Chrome Web Store (Recommended)
+
+Install **Power Mode** in one click on Google Chrome, Microsoft Edge, Brave, Arc, and other Chromium-based browsers:
+
+1. Open the [**Power Mode | Custom Cursor** Chrome Web Store page](https://chromewebstore.google.com/detail/power-mode-custom-cursor/mpclneealihoflbcfhodhfekkijgipfe?authuser=0&hl=en-GB).
+2. Click **Add to Chrome** (or **Get** in Edge / **Add extension** in Brave).
+3. Confirm by clicking **Add extension** in the browser prompt.
+
+### Load Unpacked (For Developers)
 
 1. **Clone or download** this repository:
    ```bash
